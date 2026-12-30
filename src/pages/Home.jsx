@@ -15,7 +15,7 @@ import SiteGrid from "../components/SiteGrid";
 import Stats from "../components/Stats";
 import TechMarquee from "../components/TechMarquee";
 
-const LIVE_COUNT = 1 + PLATFORMS.reduce((sum, p) => sum + p.apps.length, 0) + WEBSITES.length;
+const LIVE_COUNT = 1 + PLATFORMS.reduce((sum, p) => sum + p.apps.filter((app) => app.url).length, 0) + WEBSITES.length;
 
 const STATS = [
   { value: LIVE_COUNT, label: "live apps and websites linked here" },
@@ -71,7 +71,7 @@ export default function Home() {
           <h2 id="platforms-heading" className="title">
             Platforms I built at work
           </h2>
-          <p className="muted">Each one is two web apps sharing one back end. Open either side.</p>
+          <p className="muted">Each one is two web apps sharing one back end.</p>
         </div>
         {PLATFORMS.map((p) => (
           <PlatformShowcase key={p.id} platform={p} />

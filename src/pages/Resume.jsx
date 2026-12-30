@@ -79,7 +79,7 @@ export default function Resume() {
             <p className="muted">{p.role}</p>
             <p>
               {p.plain}{" "}
-              {p.apps.map((app) => (
+              {p.apps.filter((app) => app.url).map((app) => (
                 <React.Fragment key={app.id}>
                   <a href={app.url}>{app.host}</a>{" "}
                 </React.Fragment>

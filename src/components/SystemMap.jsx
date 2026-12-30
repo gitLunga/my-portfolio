@@ -4,24 +4,32 @@ import { BrowserFrame } from "./Frames";
 import ExternalLink from "./ExternalLink";
 
 function AppDoor({ app, platform, headingLevel: Heading }) {
+  const frame = (
+    <BrowserFrame host={app.host || "Staff sign-in"}>
+      <img
+        src={app.image.src}
+        width={app.image.width}
+        height={app.image.height}
+        alt={app.image.alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </BrowserFrame>
+  );
+
   return (
     <div className="door">
-      <a href={app.url} target="_blank" rel="noopener noreferrer" className="shot-link" aria-label={`Open the ${platform} ${app.name.toLowerCase()}`}>
-        <BrowserFrame host={app.host}>
-          <img
-            src={app.image.src}
-            width={app.image.width}
-            height={app.image.height}
-            alt={app.image.alt}
-            loading="lazy"
-            decoding="async"
-          />
-        </BrowserFrame>
-      </a>
+      {app.url ? (
+        <a href={app.url} target="_blank" rel="noopener noreferrer" className="shot-link" aria-label={`Open the ${platform} ${app.name.toLowerCase()}`}>
+          {frame}
+        </a>
+      ) : (
+        frame
+      )}
       <p className="door-audience">{app.audience}</p>
       <Heading className="door-name">{app.name}</Heading>
       <p className="door-does">{app.does}</p>
-      <ExternalLink href={app.url}>Open {app.name.toLowerCase()}</ExternalLink>
+      {app.url && <ExternalLink href={app.url}>Open {app.name.toLowerCase()}</ExternalLink>}
     </div>
   );
 }

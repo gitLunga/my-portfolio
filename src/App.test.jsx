@@ -46,22 +46,21 @@ test("the studio has its own header and a way back to the portfolio", () => {
   expect(screen.getByRole("link", { name: /developer portfolio/i })).toHaveAttribute("href", "/");
 });
 
-test("each platform lists both live portals and opens its own case study", () => {
+test("each platform links its public portals and opens its own case study", () => {
   render(<App />);
 
-  for (const host of [
-    "client.malcam.co.za",
-    "admin.malcam.co.za",
-    "applicant.indigent.malcam.co.za",
-    "admin.indigent.malcam.co.za",
-  ]) {
+  for (const host of ["client.malcam.co.za", "admin.malcam.co.za", "applicant.indigent.malcam.co.za"]) {
     expect(document.querySelector(`a[href="https://${host}/"]`)).not.toBeNull();
   }
+  expect(document.body.innerHTML).not.toContain("admin.indigent.malcam.co.za");
 
   fireEvent.click(screen.getByRole("link", { name: "How Indigent Register works" }));
 
   expect(window.location.pathname).toBe("/project/indigent-register");
   expect(screen.getByRole("heading", { level: 1, name: "Indigent Register" })).toBeInTheDocument();
+  expect(document.body.innerHTML).not.toContain("admin.indigent.malcam.co.za");
+  expect(screen.queryByRole("link", { name: /open (the )?admin portal/i })).not.toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Open the applicant portal" })).toBeInTheDocument();
 });
 
 test("the work page can be narrowed to websites", () => {

@@ -70,8 +70,7 @@ export const PLATFORMS = [
         name: "Admin portal",
         audience: "For councillors and municipal officials",
         does: "Capture households, verify them, apply the means test and sign off.",
-        url: "https://admin.indigent.malcam.co.za/",
-        host: "admin.indigent.malcam.co.za",
+        // No url or host: this staff sign-in is not linked from the site.
         image: SHOTS.indigentAdmin,
       },
     ],

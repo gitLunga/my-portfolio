@@ -510,6 +510,11 @@
     align-items: center;
   }
 
+  /* Keep the two screenshots level when one side has less text under it. */
+  .system > .door {
+    align-self: start;
+  }
+
   .wire {
     justify-self: stretch;
     width: auto;

@@ -20,7 +20,7 @@ export default function PlatformCaseStudy({ id }) {
         <h1>{platform.name}</h1>
         <p className="lead">{platform.plain}</p>
         <div className="actions">
-          {platform.apps.map((app, i) => (
+          {platform.apps.filter((app) => app.url).map((app, i) => (
             <ExternalLink key={app.id} href={app.url} className={i ? "btn btn-secondary" : "btn btn-primary"}>
               Open the {app.name.toLowerCase()}
             </ExternalLink>
