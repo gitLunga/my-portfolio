@@ -52,13 +52,15 @@ test("each platform links its public portals and opens its own case study", () =
   for (const host of ["client.malcam.co.za", "admin.malcam.co.za", "applicant.indigent.malcam.co.za"]) {
     expect(document.querySelector(`a[href="https://${host}/"]`)).not.toBeNull();
   }
-  expect(document.body.innerHTML).not.toContain("admin.indigent.malcam.co.za");
+  // The only Indigent Register site linked is the one for residents.
+  const linked = [...document.querySelectorAll('a[href^="https://"][href*="indigent"]')].map((a) => a.getAttribute("href"));
+  expect([...new Set(linked)]).toEqual(["https://applicant.indigent.malcam.co.za/"]);
 
   fireEvent.click(screen.getByRole("link", { name: "How Indigent Register works" }));
 
   expect(window.location.pathname).toBe("/project/indigent-register");
   expect(screen.getByRole("heading", { level: 1, name: "Indigent Register" })).toBeInTheDocument();
-  expect(document.body.innerHTML).not.toContain("admin.indigent.malcam.co.za");
+  expect(screen.getByText("Staff sign-in")).toBeInTheDocument();
   expect(screen.queryByRole("link", { name: /open (the )?admin portal/i })).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Open the applicant portal" })).toBeInTheDocument();
 });
