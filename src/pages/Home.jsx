@@ -88,7 +88,7 @@ export default function Home() {
       <section className="wrap section split" aria-labelledby="systems-heading">
         <div>
           <h2 id="systems-heading">More systems</h2>
-          <p className="muted">An internship, a product in progress and a national hackathon.</p>
+          <p className="muted">Municipal messaging, an internship, a product in progress and a national hackathon.</p>
         </div>
         <div>
           {SYSTEMS.map((p) => (

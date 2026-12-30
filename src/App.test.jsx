@@ -112,3 +112,16 @@ test.each(["/", "/about"])("%s shows the GovTech exhibition with its photo and p
     /^https:\/\/www\.linkedin\.com\/posts\/.*govtech2025/
   );
 });
+
+test("Broadcastly is listed as a project, with the GovTech speaking role", () => {
+  window.history.pushState({}, "", "/project");
+  render(<App />);
+
+  expect(screen.getByRole("heading", { name: "Broadcastly" })).toBeInTheDocument();
+  expect(screen.getByText("Developed with Malcam Solution, and presented on stage")).toBeInTheDocument();
+
+  fireEvent.click(screen.getAllByRole("link", { name: "About" })[0]);
+  const section = screen.getByRole("region", { name: "GovTech 2025" });
+  expect(within(section).getByText(/speaker and presenter/i)).toBeInTheDocument();
+  expect(within(section).getByText(/WhatsApp-powered/)).toBeInTheDocument();
+});

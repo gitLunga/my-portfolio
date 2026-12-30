@@ -8,6 +8,15 @@ import { SHOTS } from "./platformShots";
 /** Further systems, shown after OST and the two platforms in platforms.js. */
 export const SYSTEMS = [
   {
+    id: "broadcastly",
+    name: "Broadcastly",
+    context: "Pitched and exhibited at SITA GovTech 2025",
+    role: "Developed with Malcam Solution, and presented on stage",
+    summary:
+      "A WhatsApp-powered communication platform for South African municipalities, using mobile-first messaging for public service delivery and citizen engagement.",
+    stack: [],
+  },
+  {
     id: "support-desk",
     name: "Technical Support Logging System",
     context: "Internship project at ICEP",

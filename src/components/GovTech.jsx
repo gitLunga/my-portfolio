@@ -19,13 +19,17 @@ export default function GovTech() {
         />
       </figure>
       <div>
-        <p className="kicker">SITA national conference, Durban, September 2025</p>
+        <p className="kicker">Speaker and presenter, Durban, September 2025</p>
         <h2 id="govtech-heading">GovTech 2025</h2>
         <p>
-          I went to GovTech with Broadcastly: first the pitching competition, then a day at our exhibition stall at the
-          Durban ICC, talking with delegates and public sector leaders.
+          I pitched Broadcastly on stage at SITA's national conference, on the theme "One Data. One Citizen. One Journey",
+          then spent a day at our exhibition stall at the Durban ICC talking with delegates and public sector leaders.
         </p>
-        <p>Broadcastly is a way for government departments to communicate with citizens over WhatsApp.</p>
+        <p>
+          Broadcastly is a WhatsApp-powered municipal communication platform, developed in collaboration with Malcam
+          Solution. The pitch showed how mobile-first messaging streamlines public service delivery and citizen
+          engagement.
+        </p>
         <p>
           <ExternalLink href={POST}>Read my post about the day</ExternalLink>
         </p>
