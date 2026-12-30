@@ -41,12 +41,6 @@ jobs:
           VITE_BASE_PATH: /my-portfolio/
         run: npm run build
 
-      # GitHub Pages has no SPA rewrite rule. Serving the same document as
-      # 404.html lets client-side routes (/about, /project) survive a hard
-      # refresh or a shared deep link.
-      - name: Add SPA fallback
-        run: cp build/index.html build/404.html
-
       # Stops Pages running the output through Jekyll, which would strip
       # any file or folder beginning with an underscore.
       - name: Disable Jekyll processing

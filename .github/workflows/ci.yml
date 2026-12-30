@@ -3,9 +3,8 @@
 # broken PR fails visibly without touching the live site — deploy only runs
 # on push to main, this runs on every PR too.
 #
-# Deliberately calls `npm test` / `npm run build` rather than the underlying
-# tool directly (react-scripts today) — if the build tool changes, this
-# workflow doesn't have to.
+# Calls `npm test` and `npm run build` rather than the underlying tools, so a
+# tooling change does not need a change here.
 name: CI
 
 on:

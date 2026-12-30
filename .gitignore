@@ -10,6 +10,7 @@
 
 # production
 /build
+/build-ssr
 /dist
 .vite
 

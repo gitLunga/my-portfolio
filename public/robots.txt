@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gitlunga.github.io/my-portfolio/sitemap.xml
+Sitemap: https://lunga-ntshingila-portfolio.netlify.app/sitemap.xml

@@ -1,7 +1,7 @@
 {
-  "short_name": "Lunga.dev",
-  "name": "Lunga Ntshingila — Full-Stack Developer",
-  "description": "Portfolio of Lunga Nhlakanipho Ntshingila, Computer Science graduate and full-stack developer based in Pretoria, South Africa.",
+  "short_name": "Lunga",
+  "name": "Lunga Ntshingila, full-stack developer",
+  "description": "Portfolio of Lunga Nhlakanipho Ntshingila, full-stack developer in Pretoria, South Africa.",
   "icons": [
     {
       "src": "favicon.png",
@@ -29,7 +29,6 @@
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "theme_color": "#140f23",
-  "background_color": "#140f23"
+  "theme_color": "#0a1f4a",
+  "background_color": "#0a1f4a"
 }

@@ -1,0 +1,47 @@
+import { render, screen, fireEvent } from "@testing-library/react";
+import App from "./App";
+
+beforeEach(() => {
+  window.history.pushState({}, "", "/");
+});
+
+test("the home page leads with the owner's name and the OST work", () => {
+  render(<App />);
+
+  expect(screen.getByRole("heading", { level: 1, name: "Lunga Nhlakanipho Ntshingila" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 2, name: "Osizweni Soccer Tournament" })).toBeInTheDocument();
+  expect(screen.getByText(/I was the sole developer/i)).toBeInTheDocument();
+});
+
+test("the case study opens from the home page and links to the live site", () => {
+  render(<App />);
+
+  fireEvent.click(screen.getByRole("link", { name: "Read the OST case study" }));
+
+  expect(window.location.pathname).toBe("/project/ost");
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Osizweni Soccer Tournament");
+  expect(screen.getByRole("link", { name: /Open the live site/i })).toHaveAttribute("href", "https://ost-lws.netlify.app");
+});
+
+test("there is one main landmark and a skip link pointing at it", () => {
+  render(<App />);
+
+  expect(screen.getAllByRole("main")).toHaveLength(1);
+  expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
+  expect(screen.getByText("Skip to content")).toHaveAttribute("href", "#main-content");
+});
+
+test("an unknown address shows the not-found page", () => {
+  window.history.pushState({}, "", "/no-such-page");
+  render(<App />);
+
+  expect(screen.getByRole("heading", { level: 1, name: "Page not found" })).toBeInTheDocument();
+});
+
+test("the studio has its own header and a way back to the portfolio", () => {
+  window.history.pushState({}, "", "/studio");
+  render(<App />);
+
+  expect(screen.getByRole("navigation", { name: "Studio" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /developer portfolio/i })).toHaveAttribute("href", "/");
+});

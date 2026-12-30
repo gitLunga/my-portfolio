@@ -1,108 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Sets the theme before first paint, so there is no flash of the wrong one. -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("portfolio-theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
 
-  <!--
-    ============================================================
-    SITE ORIGIN — change this ONE value if the domain changes.
-    Crawlers (LinkedIn, WhatsApp, X, Google) require ABSOLUTE
-    URLs, so og:/twitter: tags below can't use a relative path.
-    Current: GitHub Pages project site.
-    ============================================================
-  -->
-  <link rel="canonical" href="https://gitlunga.github.io/my-portfolio/" />
+    <!-- scripts/prerender.mjs replaces this block with each page's own tags.
+         The values here are what the dev server shows. -->
+    <!--seo:start-->
+    <title>Lunga Nhlakanipho Ntshingila | Full-stack developer in Pretoria</title>
+    <meta name="description" content="Portfolio of Lunga Ntshingila, full-stack developer in Pretoria and sole developer of the Osizweni Soccer Tournament (OST) web app." />
+    <link rel="canonical" href="https://lunga-ntshingila-portfolio.netlify.app/" />
+    <meta property="og:title" content="Lunga Nhlakanipho Ntshingila | Full-stack developer in Pretoria" />
+    <meta property="og:description" content="Portfolio of Lunga Ntshingila, full-stack developer in Pretoria." />
+    <meta property="og:url" content="https://lunga-ntshingila-portfolio.netlify.app/" />
+    <meta property="og:image" content="https://lunga-ntshingila-portfolio.netlify.app/og-image.png" />
+    <!--seo:end-->
 
-  <title>Lunga Ntshingila | Full-Stack Developer &amp; Computer Science Graduate</title>
-  <meta name="description"
-    content="Lunga Nhlakanipho Ntshingila — Computer Science graduate and full-stack developer in Pretoria, South Africa. Building workflow engines, REST APIs and production web platforms with React, Node.js, PostgreSQL and .NET." />
-  <meta name="author" content="Lunga Nhlakanipho Ntshingila" />
-  <meta name="keywords"
-    content="Lunga Ntshingila, full-stack developer, software developer Pretoria, React developer South Africa, Node.js, PostgreSQL, computer science graduate, web developer Gauteng" />
+    <meta name="author" content="Lunga Nhlakanipho Ntshingila" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lunga Ntshingila" />
+    <meta property="og:locale" content="en_ZA" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a1f4a" />
 
-  <meta name="theme-color" content="#140f23" />
-  <!--
-    Root-relative paths, not %PUBLIC_URL% — that was CRA's templating
-    syntax and Vite doesn't process it. Vite instead treats any /path
-    reference in this file as pointing into public/, and rewrites it with
-    the configured base (see vite.config.js) at build time, which is
-    exactly the same "works on both GitHub Pages' subpath and Netlify's
-    root" behaviour the old %PUBLIC_URL% gave us.
-  -->
-  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  <link rel="manifest" href="/manifest.json" />
+    <link rel="me" href="https://github.com/gitLunga" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+  </head>
 
-  <!-- Font origins: opened early so the stylesheet request isn't serialised -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
-  />
-
-  <!-- Open Graph (LinkedIn, WhatsApp, Facebook, Slack) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Lunga Ntshingila" />
-  <meta property="og:url" content="https://gitlunga.github.io/my-portfolio/" />
-  <meta property="og:title" content="Lunga Ntshingila | Full-Stack Developer &amp; Computer Science Graduate" />
-  <meta property="og:description"
-    content="Computer Science graduate and full-stack developer in Pretoria. I build workflow engines, REST APIs and production web platforms with React, Node.js and PostgreSQL." />
-  <meta property="og:image" content="https://gitlunga.github.io/my-portfolio/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Lunga Ntshingila — Full-Stack Developer" />
-  <meta property="og:locale" content="en_ZA" />
-
-  <!-- X / Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Lunga Ntshingila | Full-Stack Developer" />
-  <meta name="twitter:description"
-    content="Computer Science graduate and full-stack developer in Pretoria. React, Node.js, PostgreSQL, .NET." />
-  <meta name="twitter:image" content="https://gitlunga.github.io/my-portfolio/og-image.png" />
-
-  <!-- Structured data: helps Google render a knowledge-panel style result -->
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Lunga Nhlakanipho Ntshingila",
-      "url": "https://gitlunga.github.io/my-portfolio/",
-      "image": "https://gitlunga.github.io/my-portfolio/og-image.png",
-      "jobTitle": "Full-Stack Developer",
-      "email": "mailto:lungamngomezulu10@gmail.com",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Pretoria",
-        "addressRegion": "Gauteng",
-        "addressCountry": "ZA"
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Tshwane University of Technology"
-      },
-      "knowsAbout": [
-        "Full-Stack Development", "React", "Node.js", "PostgreSQL",
-        "ASP.NET Core", "TypeScript", "REST API Design", "React Native"
-      ],
-      "sameAs": [
-        "https://github.com/gitLunga",
-        "https://www.linkedin.com/in/lunga-ntshingila-9854742a9/"
-      ]
-    }
-  </script>
-</head>
-
-<body>
-  <noscript>You need to enable JavaScript to run this app.</noscript>
-  <div id="root"></div>
-  <!-- Vite's entry point convention: a module script referencing the real
-       source file, rather than CRA/webpack injecting a compiled bundle
-       reference automatically. -->
-  <script type="module" src="/src/index.js"></script>
-</body>
-
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

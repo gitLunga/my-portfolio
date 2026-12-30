@@ -90,8 +90,10 @@ export const ALL_TIERS = PACKAGE_CATEGORIES.flatMap((cat) =>
   cat.tiers.map((tier) => ({ ...tier, category: cat.label, categoryId: cat.id }))
 );
 
+// Grouped by hand, not with toLocaleString: Node (at build time) and browsers
+// disagree on the en-ZA separator, which would break hydration.
 export function formatZAR(amount) {
-  return "R" + amount.toLocaleString("en-ZA");
+  return "R" + String(amount).replace(/\B(?=(\d{3})+$)/g, "\u00a0");
 }
 
 export function priceRange(tier) {
