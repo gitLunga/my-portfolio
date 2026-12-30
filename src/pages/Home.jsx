@@ -1,43 +1,35 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import photo from "../Assets/lunga-ntshingila.webp";
 import { PROFILE } from "../site/profile";
 import { OST } from "../data/ost";
-import { SYSTEMS } from "../data/projects";
+import { PLATFORMS } from "../data/platforms";
+import { SYSTEMS, WEBSITES } from "../data/projects";
 import Bracket from "../components/Bracket";
 import ExternalLink from "../components/ExternalLink";
-import ProjectEntry from "../components/ProjectEntry";
-import SiteGrid from "../components/SiteGrid";
+import Hero from "../components/Hero";
 import Milestones from "../components/Milestones";
-import SocialLinks from "../components/SocialLinks";
+import PlatformShowcase from "../components/PlatformShowcase";
+import ProjectEntry from "../components/ProjectEntry";
+import Reveal from "../components/Reveal";
+import SiteGrid from "../components/SiteGrid";
+import Stats from "../components/Stats";
+import TechMarquee from "../components/TechMarquee";
+
+const LIVE_COUNT = 1 + PLATFORMS.reduce((sum, p) => sum + p.apps.length, 0) + WEBSITES.length;
+
+const STATS = [
+  { value: LIVE_COUNT, label: "live apps and websites linked here" },
+  { value: PLATFORMS.length, label: "platforms for government and municipal use" },
+  { value: 32, label: "teams in the tournament my OST system runs" },
+  { value: 30, suffix: "%", label: "faster issue resolution on a support desk I built" },
+];
 
 export default function Home() {
   return (
     <>
-      <section className="wrap hero" aria-labelledby="hero-name">
-        <div>
-          <h1 id="hero-name">Lunga Nhlakanipho Ntshingila</h1>
-          <p className="lead">
-            Full-stack developer in Pretoria. I build web and mobile systems people depend on: a soccer tournament's
-            match-day platform, a government procurement workflow and a support desk with service-level tracking.
-          </p>
-          <div className="actions">
-            <Link to="/project/ost" className="btn btn-primary">
-              Read the OST case study
-            </Link>
-            <a href={`${import.meta.env.BASE_URL}${PROFILE.cvFile}`} className="btn btn-secondary" download>
-              Download CV
-            </a>
-          </div>
-          <SocialLinks labels />
-        </div>
-        <figure className="portrait">
-          <img src={photo} width="700" height="819" alt={PROFILE.name} fetchpriority="high" />
-          <figcaption>
-            {PROFILE.jobTitle} at {PROFILE.employer}
-          </figcaption>
-        </figure>
-      </section>
+      <Hero />
+      <Stats items={STATS} />
+      <TechMarquee />
 
       <section className="band" aria-labelledby="ost-heading">
         <div className="wrap">
@@ -48,17 +40,19 @@ export default function Home() {
               teams, 24 to 30 December 2026, in Newcastle, KwaZulu-Natal.
             </p>
           </div>
-          <Bracket />
+          <Reveal>
+            <Bracket />
+          </Reveal>
           <div className="audiences">
-            {OST.audiences.map((a) => (
-              <div key={a.who}>
+            {OST.audiences.map((a, i) => (
+              <Reveal key={a.who} delay={i * 80}>
                 <h3>{a.who}</h3>
                 <ul>
                   {a.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             ))}
           </div>
           <div className="actions">
@@ -72,25 +66,44 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap section split" aria-labelledby="systems-heading">
-        <div>
-          <h2 id="systems-heading">Other systems</h2>
-          <p className="muted">Internships, a product in progress and a national hackathon.</p>
+      <section className="wrap section" aria-labelledby="platforms-heading">
+        <div className="section-head">
+          <h2 id="platforms-heading" className="title">
+            Platforms I built at work
+          </h2>
+          <p className="muted">Each one is two web apps sharing one back end. Open either side.</p>
         </div>
-        <div>
-          {SYSTEMS.map((p) => (
-            <ProjectEntry key={p.id} project={p} />
-          ))}
-          <Link to="/project" className="text-link">
-            All work, including earlier projects
-          </Link>
-        </div>
+        {PLATFORMS.map((p) => (
+          <PlatformShowcase key={p.id} platform={p} />
+        ))}
       </section>
 
       <section className="section sunk" aria-labelledby="sites-heading">
         <div className="wrap">
-          <h2 id="sites-heading">Websites</h2>
+          <div className="section-head">
+            <h2 id="sites-heading" className="title">
+              Websites
+            </h2>
+            <p className="muted">Stores, artist pages and a design studio, all online.</p>
+          </div>
           <SiteGrid />
+        </div>
+      </section>
+
+      <section className="wrap section split" aria-labelledby="systems-heading">
+        <div>
+          <h2 id="systems-heading">More systems</h2>
+          <p className="muted">An internship, a product in progress and a national hackathon.</p>
+        </div>
+        <div>
+          {SYSTEMS.map((p) => (
+            <Reveal key={p.id}>
+              <ProjectEntry project={p} />
+            </Reveal>
+          ))}
+          <Link to="/project" className="text-link">
+            All work, including earlier projects
+          </Link>
         </div>
       </section>
 
@@ -101,15 +114,24 @@ export default function Home() {
             Experience and skills
           </Link>
         </div>
-        <Milestones />
+        <Reveal>
+          <Milestones />
+        </Reveal>
       </section>
 
-      <section className="wrap section closing" aria-labelledby="closing-heading">
-        <h2 id="closing-heading">Hiring, or need something built?</h2>
-        <p>
-          Email <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>. For a website for your business or event, see{" "}
-          <Link to="/studio">Lungas Web Lab</Link>.
-        </p>
+      <section className="wrap closing-wrap" aria-labelledby="closing-heading">
+        <Reveal className="closing-panel">
+          <h2 id="closing-heading">Hiring, or need something built?</h2>
+          <p>
+            Email <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>. For a website for your business or event, see{" "}
+            <Link to="/studio">Lungas Web Lab</Link>.
+          </p>
+          <div className="actions">
+            <Link to="/contact" className="btn btn-glow">
+              Get in touch
+            </Link>
+          </div>
+        </Reveal>
       </section>
     </>
   );

@@ -18,6 +18,8 @@
   --band-line: #2c4272;
   --gold: #f2b705;
   --gold-ink: #0a1f4a;
+  --teal: #0f766e;
+  --violet: #6d28d9;
   color-scheme: light;
 }
 
@@ -35,5 +37,7 @@
   --accent-ink: #0b1430;
   --band: #0b1a3d;
   --band-line: #2a3d6c;
+  --teal: #5eead4;
+  --violet: #c4b5fd;
   color-scheme: dark;
 }

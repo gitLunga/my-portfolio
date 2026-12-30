@@ -1,5 +1,6 @@
 import { PROFILE, SITE_URL } from "./profile";
 import { OST } from "../data/ost";
+import { PLATFORMS, platformPath } from "../data/platforms";
 
 const PERSON_ID = `${SITE_URL}/#lunga`;
 
@@ -21,13 +22,44 @@ const person = {
 
 const graph = (...nodes) => ({ "@context": "https://schema.org", "@graph": nodes });
 
+const PLATFORM_META = {
+  "dojcd-connect": {
+    title: "DOJCD Connect, government device procurement | Lunga Ntshingila",
+    description:
+      "Lunga Ntshingila owned the architecture and most features of DOJCD Connect, the online device procurement system for the Department of Justice and Constitutional Development.",
+  },
+  "indigent-register": {
+    title: "Indigent Register, municipal support applications | Lunga Ntshingila",
+    description:
+      "Lunga Ntshingila wrote most of the Indigent Register: households apply for municipal indigent support, and officials verify, means test and sign off each case.",
+  },
+};
+
+const platformRoutes = PLATFORMS.map((p) => ({
+  path: platformPath(p.id),
+  ...PLATFORM_META[p.id],
+  priority: "0.8",
+  jsonLd: graph(
+    {
+      "@type": "WebApplication",
+      name: p.name,
+      url: p.apps[0].url,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      description: p.plain,
+      contributor: { "@id": PERSON_ID },
+    },
+    person
+  ),
+}));
+
 /** Every indexable page. The prerender step and the client both read this. */
 export const ROUTES = [
   {
     path: "/",
     title: "Lunga Nhlakanipho Ntshingila | Full-stack developer in Pretoria",
     description:
-      "Portfolio of Lunga Ntshingila, full-stack developer in Pretoria and sole developer of the Osizweni Soccer Tournament (OST) web app. React, Node.js, TypeScript, PostgreSQL and ASP.NET Core.",
+      "Lunga Ntshingila, full-stack developer in Pretoria: sole developer of the Osizweni Soccer Tournament (OST) app, and the builder behind most of DOJCD Connect and the Indigent Register.",
     priority: "1.0",
     jsonLd: graph(person, {
       "@type": "WebSite",
@@ -58,11 +90,12 @@ export const ROUTES = [
       person
     ),
   },
+  ...platformRoutes,
   {
     path: "/project",
     title: "Work and projects | Lunga Ntshingila",
     description:
-      "Systems and websites by Lunga Ntshingila: the OST tournament app, DOJCD Connect government procurement, a support desk, a commerce platform and client-facing sites.",
+      "Platforms and websites by Lunga Ntshingila: the OST tournament app, DOJCD Connect, the Indigent Register, a support desk, online stores and artist sites.",
     priority: "0.8",
   },
   {

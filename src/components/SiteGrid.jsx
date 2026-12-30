@@ -1,13 +1,14 @@
 import React from "react";
 import { BrowserFrame } from "./Frames";
 import ExternalLink from "./ExternalLink";
+import Reveal from "./Reveal";
 import { WEBSITES } from "../data/projects";
 
 export default function SiteGrid({ headingLevel: Heading = "h3" }) {
   return (
     <ul className="site-grid">
-      {WEBSITES.map((site) => (
-        <li key={site.id}>
+      {WEBSITES.map((site, i) => (
+        <Reveal as="li" key={site.id} delay={(i % 2) * 90}>
           <a href={site.url} target="_blank" rel="noopener noreferrer" className="shot-link" aria-label={`Visit ${site.name}`}>
             <BrowserFrame host={site.host}>
               <img
@@ -27,7 +28,7 @@ export default function SiteGrid({ headingLevel: Heading = "h3" }) {
             <ExternalLink href={site.url}>Visit site</ExternalLink>
             {site.source && <ExternalLink href={site.source}>Source code</ExternalLink>}
           </p>
-        </li>
+        </Reveal>
       ))}
     </ul>
   );

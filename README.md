@@ -11,14 +11,18 @@ which I built as its sole developer ([live site](https://ost-lws.netlify.app)), 
 
 ## What's in it
 
-- **Portfolio:** home, work, the OST case study, about, a printable résumé and contact.
+- **Portfolio:** home, work, case studies for OST, DOJCD Connect and the Indigent Register, about,
+  a printable résumé and contact.
 - **Studio** (`/studio`): prices in rand, recent builds, how a project runs and an estimate builder.
 - Light and dark themes, and layouts from 320px phones to wide desktops.
+- Animation with one pause switch in the header, off automatically for people who ask for reduced
+  motion.
 
 ## Stack
 
 React 18, React Router 6 and Vite 5. Styling is plain CSS with colour tokens, icons are
-[Lucide](https://lucide.dev), and the fonts (Archivo and Bricolage Grotesque) are self-hosted.
+[Lucide](https://lucide.dev) plus brand marks from [react-icons](https://react-icons.github.io/react-icons/),
+and the fonts (Archivo and Bricolage Grotesque) are self-hosted.
 Tests use Vitest and Testing Library.
 
 ## Run it

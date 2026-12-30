@@ -15,6 +15,13 @@
           theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         }
         document.documentElement.setAttribute("data-theme", theme);
+
+        // Whether the moving parts of the page run, see src/site/motion.js.
+        var motion = null;
+        try {
+          motion = localStorage.getItem("portfolio-motion");
+        } catch (e) {}
+        document.documentElement.setAttribute("data-motion", motion === "off" ? "off" : "on");
       })();
     </script>
 

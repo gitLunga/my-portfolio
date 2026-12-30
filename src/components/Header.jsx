@@ -2,6 +2,7 @@ import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import MotionToggle from "./MotionToggle";
 import { useMobileMenu } from "./MobileMenu";
 import { PROFILE } from "../site/profile";
 
@@ -34,6 +35,7 @@ export default function Header() {
               </NavLink>
             ))}
           </nav>
+          <MotionToggle />
           <ThemeToggle />
           <button
             type="button"

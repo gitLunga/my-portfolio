@@ -122,6 +122,17 @@ main:focus {
   white-space: nowrap;
 }
 
+/* Read by screen readers, never drawn. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Keeps the footer at the bottom of short pages. */
 .site {
   display: flex;
@@ -375,7 +386,7 @@ main:focus {
 
 @media (min-width: 1024px) {
   .site-footer-row {
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: minmax(17rem, 1fr) minmax(0, auto) auto;
     align-items: center;
     gap: 3rem;
   }

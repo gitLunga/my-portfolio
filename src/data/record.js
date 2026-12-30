@@ -6,6 +6,7 @@ export const EXPERIENCE = [
     place: "Remote, through the MICT SETA programme",
     points: [
       "Built DOJCD Connect, a government device procurement system, from first commit to production.",
+      "Wrote most of the Indigent Register, where households apply for municipal support and officials verify and sign off each case.",
       "Designed the multi-stage approval workflow with service-level breach detection in PostgreSQL.",
       "Implemented token rotation, password hashing, role-based access across six roles and an atomic audit trail.",
       "Delivered the React Native applicant app and the React admin dashboard with CSV and Excel export.",

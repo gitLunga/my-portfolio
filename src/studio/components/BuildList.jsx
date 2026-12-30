@@ -33,7 +33,14 @@ export default function BuildList({ headingLevel: Heading = "h3" }) {
           <li key={site.id}>
             <a href={site.url} target="_blank" rel="noopener noreferrer" className="shot-link" aria-label={`Visit ${site.name}`}>
               <BrowserFrame host={site.host}>
-                <img src={site.image.src} width={site.image.width} height={site.image.height} style={{ objectPosition: site.image.position }} alt={`${site.name} website`} loading="lazy" />
+                <img
+                  src={site.image.src}
+                  width={site.image.width}
+                  height={site.image.height}
+                  style={{ objectPosition: site.image.position }}
+                  alt={`${site.name} website`}
+                  loading="lazy"
+                />
               </BrowserFrame>
             </a>
             <Heading>{site.name}</Heading>

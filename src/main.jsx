@@ -5,6 +5,7 @@ import "@fontsource-variable/bricolage-grotesque";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/pages.css";
+import "./styles/showcase.css";
 import "./studio/studio.css";
 import App from "./App";
 import { getMeta } from "./site/routes";

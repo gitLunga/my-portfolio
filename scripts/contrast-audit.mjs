@@ -24,7 +24,7 @@ if (!executablePath) throw new Error("No Chrome found. Set CHROME_PATH.");
 
 const BASE = (process.argv[2] || "http://localhost:4173").replace(/\/$/, "");
 const ROUTES = [
-  "/", "/project", "/project/ost", "/about", "/resume", "/contact", "/no-such-page",
+  "/", "/project", "/project/ost", "/project/dojcd-connect", "/project/indigent-register", "/about", "/resume", "/contact", "/no-such-page",
   "/studio", "/studio/services", "/studio/work", "/studio/process", "/studio/quote",
 ];
 

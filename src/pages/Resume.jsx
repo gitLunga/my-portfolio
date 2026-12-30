@@ -4,6 +4,7 @@ import { Download, Printer } from "lucide-react";
 import { PROFILE } from "../site/profile";
 import { OST } from "../data/ost";
 import { SYSTEMS } from "../data/projects";
+import { PLATFORMS, platformPath } from "../data/platforms";
 import { EXPERIENCE, SKILLS, EDUCATION, MILESTONES } from "../data/record";
 
 export default function Resume() {
@@ -70,6 +71,23 @@ export default function Resume() {
           </p>
           <p className="muted">{OST.stack.join(", ")}</p>
         </article>
+        {PLATFORMS.map((p) => (
+          <article key={p.id}>
+            <h3>
+              <Link to={platformPath(p.id)}>{p.name}</Link>
+            </h3>
+            <p className="muted">{p.role}</p>
+            <p>
+              {p.plain}{" "}
+              {p.apps.map((app) => (
+                <React.Fragment key={app.id}>
+                  <a href={app.url}>{app.host}</a>{" "}
+                </React.Fragment>
+              ))}
+            </p>
+            <p className="muted">{p.stack.join(", ")}</p>
+          </article>
+        ))}
         {SYSTEMS.map((p) => (
           <article key={p.id}>
             <h3>{p.name}</h3>

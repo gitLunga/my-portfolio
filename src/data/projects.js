@@ -3,19 +3,10 @@ import nino from "../Assets/sites/nino.webp";
 import phantom from "../Assets/sites/phantom.webp";
 import djmega from "../Assets/sites/djmega.webp";
 import rvb from "../Assets/sites/rvb.webp";
+import { SHOTS } from "./platformShots";
 
-/** Larger systems, shown after OST. */
+/** Further systems, shown after OST and the two platforms in platforms.js. */
 export const SYSTEMS = [
-  {
-    id: "dojcd-connect",
-    name: "DOJCD Connect",
-    context: "Government client, at Malcam ICT Solutions",
-    role: "Owned the architecture and most features in a team of three",
-    summary:
-      "A device procurement system for the Department of Justice, made of three applications: a REST API, a React admin dashboard and a React Native app for applicants. Applications move through staged approval with service-level breaches flagged as they happen.",
-    stack: ["Node.js", "Express", "PostgreSQL", "React", "React Native", "TypeScript"],
-    flow: ["Application", "Manager review", "Finance review", "Order placement"],
-  },
   {
     id: "support-desk",
     name: "Technical Support Logging System",
@@ -47,6 +38,15 @@ export const SYSTEMS = [
 
 /** Public-facing websites with screenshots. */
 export const WEBSITES = [
+  {
+    id: "creesto",
+    name: "Creesto",
+    kind: "Artist site with releases, gallery and booking",
+    stack: ["Next.js", "React", "Tailwind CSS"],
+    url: "https://sh-creesto.netlify.app/",
+    host: "sh-creesto.netlify.app",
+    image: SHOTS.creesto,
+  },
   {
     id: "nino",
     name: "Nino Services",

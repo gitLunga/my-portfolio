@@ -7,6 +7,8 @@ import Seo from "./components/Seo";
 import Home from "./pages/Home";
 import Work from "./pages/Work";
 import OstCaseStudy from "./pages/OstCaseStudy";
+import PlatformCaseStudy from "./pages/PlatformCaseStudy";
+import { PLATFORMS, platformPath } from "./data/platforms";
 import About from "./pages/About";
 import Resume from "./pages/Resume";
 import Contact from "./pages/Contact";
@@ -28,6 +30,9 @@ export function AppShell() {
           <Route path="/" element={<Home />} />
           <Route path="/project" element={<Work />} />
           <Route path="/project/ost" element={<OstCaseStudy />} />
+          {PLATFORMS.map((p) => (
+            <Route key={p.id} path={platformPath(p.id)} element={<PlatformCaseStudy key={p.id} id={p.id} />} />
+          ))}
           <Route path="/about" element={<About />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/contact" element={<Contact />} />

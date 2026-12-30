@@ -45,3 +45,44 @@ test("the studio has its own header and a way back to the portfolio", () => {
   expect(screen.getByRole("navigation", { name: "Studio" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /developer portfolio/i })).toHaveAttribute("href", "/");
 });
+
+test("each platform lists both live portals and opens its own case study", () => {
+  render(<App />);
+
+  for (const host of [
+    "client.malcam.co.za",
+    "admin.malcam.co.za",
+    "applicant.indigent.malcam.co.za",
+    "admin.indigent.malcam.co.za",
+  ]) {
+    expect(document.querySelector(`a[href="https://${host}/"]`)).not.toBeNull();
+  }
+
+  fireEvent.click(screen.getByRole("link", { name: "How Indigent Register works" }));
+
+  expect(window.location.pathname).toBe("/project/indigent-register");
+  expect(screen.getByRole("heading", { level: 1, name: "Indigent Register" })).toBeInTheDocument();
+});
+
+test("the work page can be narrowed to websites", () => {
+  window.history.pushState({}, "", "/project");
+  render(<App />);
+
+  fireEvent.click(screen.getByRole("button", { name: /^Websites/ }));
+
+  expect(screen.getByRole("button", { name: /^Websites/ })).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("link", { name: "Visit Creesto" })).toHaveAttribute("href", "https://sh-creesto.netlify.app/");
+  expect(screen.queryByRole("heading", { name: "DOJCD Connect" })).not.toBeInTheDocument();
+});
+
+test("the moving parts can be paused and the choice is remembered", () => {
+  render(<App />);
+
+  fireEvent.click(screen.getByRole("button", { name: "Pause animations" }));
+
+  expect(document.documentElement.dataset.motion).toBe("off");
+  expect(localStorage.getItem("portfolio-motion")).toBe("off");
+  expect(screen.getByRole("button", { name: "Play animations" })).toBeInTheDocument();
+  delete document.documentElement.dataset.motion;
+  localStorage.removeItem("portfolio-motion");
+});
