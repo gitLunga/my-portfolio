@@ -4,8 +4,9 @@ import { PROFILE } from "../site/profile";
 import { OST } from "../data/ost";
 import { PLATFORMS } from "../data/platforms";
 import { SYSTEMS, WEBSITES } from "../data/projects";
-import Bracket from "../components/Bracket";
+import homeDesktop from "../Assets/ost/home-desktop.webp";
 import ExternalLink from "../components/ExternalLink";
+import { BrowserFrame } from "../components/Frames";
 import Hero from "../components/Hero";
 import Milestones from "../components/Milestones";
 import PlatformShowcase from "../components/PlatformShowcase";
@@ -32,37 +33,30 @@ export default function Home() {
       <TechMarquee />
 
       <section className="band" aria-labelledby="ost-heading">
-        <div className="wrap">
-          <div className="band-head">
+        <div className="wrap ost-feature">
+          <div>
             <h2 id="ost-heading">{OST.name}</h2>
             <p>
-              I was the sole developer of the tournament's website and match-day system. It was built for the 25th edition: 32
-              teams, 24 to 30 December 2026, in Newcastle, KwaZulu-Natal.
+              I was the sole developer of the tournament's website and match-day system, built for its 25th edition: 32 teams,
+              24 to 30 December 2026, in Newcastle, KwaZulu-Natal.
             </p>
+            <p>Supporters follow live scores, team managers register squads and organisers run each match from it.</p>
+            <div className="actions">
+              <Link to="/project/ost" className="btn btn-gold">
+                Read the case study
+              </Link>
+              <ExternalLink href={OST.url} className="btn btn-on-band">
+                Open the live site
+              </ExternalLink>
+            </div>
           </div>
-          <Reveal>
-            <Bracket />
+          <Reveal className="ost-shot">
+            <a href={OST.url} target="_blank" rel="noopener noreferrer" className="shot-link" aria-label="Visit the OST website">
+              <BrowserFrame host={OST.host}>
+                <img src={homeDesktop} width="1440" height="883" alt="OST home page" loading="lazy" decoding="async" />
+              </BrowserFrame>
+            </a>
           </Reveal>
-          <div className="audiences">
-            {OST.audiences.map((a, i) => (
-              <Reveal key={a.who} delay={i * 80}>
-                <h3>{a.who}</h3>
-                <ul>
-                  {a.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
-          <div className="actions">
-            <Link to="/project/ost" className="btn btn-gold">
-              Read the case study
-            </Link>
-            <ExternalLink href={OST.url} className="btn btn-on-band">
-              Open the live site
-            </ExternalLink>
-          </div>
         </div>
       </section>
 

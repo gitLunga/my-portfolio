@@ -93,6 +93,50 @@
   }
 }
 
+/* Home: the OST introduction beside its home page. */
+.ost-feature {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.ost-feature p {
+  max-width: 34em;
+  margin-top: 1rem;
+  color: var(--band-ink-2);
+  font-size: 1.125rem;
+}
+
+.ost-feature .actions {
+  margin-top: 1.75rem;
+}
+
+.ost-shot {
+  width: 100%;
+  max-width: 40rem;
+}
+
+.ost-shot .shot-link {
+  display: block;
+}
+
+.ost-shot .frame-browser {
+  border-color: var(--band-line);
+}
+
+.ost-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 900px) {
+  .ost-feature {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 3rem;
+  }
+}
+
 .bracket picture,
 .bracket img {
   display: block;
@@ -126,10 +170,6 @@
   border-bottom: 1px solid var(--band-line);
   color: var(--band-ink-2);
   font-size: 1rem;
-}
-
-.band .audiences + .actions {
-  margin-top: 2.5rem;
 }
 
 .audiences-page {

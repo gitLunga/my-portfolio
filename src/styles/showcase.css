@@ -668,12 +668,14 @@
 
 /* ─── Lift and reveal ───────────────────────────────── */
 .site-grid .frame-browser,
-.door .frame-browser {
+.door .frame-browser,
+.ost-shot .frame-browser {
   transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
 }
 
 .site-grid .shot-link:hover .frame-browser,
-.door .shot-link:hover .frame-browser {
+.door .shot-link:hover .frame-browser,
+.ost-shot .shot-link:hover .frame-browser {
   transform: translateY(-6px);
   box-shadow: 0 30px 46px -28px rgb(10 20 60 / 0.6);
 }

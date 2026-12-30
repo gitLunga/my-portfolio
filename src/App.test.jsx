@@ -87,3 +87,11 @@ test("the moving parts can be paused and the choice is remembered", () => {
   delete document.documentElement.dataset.motion;
   localStorage.removeItem("portfolio-motion");
 });
+
+test("the home page introduces OST with its home page, not the knockout draw", () => {
+  render(<App />);
+
+  expect(screen.getByRole("img", { name: "OST home page" })).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Visit the OST website" })).toHaveAttribute("href", "https://ost-lws.netlify.app");
+  expect(screen.queryByRole("img", { name: /knockout draw/i })).not.toBeInTheDocument();
+});
