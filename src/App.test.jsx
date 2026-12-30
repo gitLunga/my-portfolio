@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import App from "./App";
 
 beforeEach(() => {
@@ -38,12 +38,17 @@ test("an unknown address shows the not-found page", () => {
   expect(screen.getByRole("heading", { level: 1, name: "Page not found" })).toBeInTheDocument();
 });
 
-test("the studio has its own header and a way back to the portfolio", () => {
+test("the studio header has a switch back to the developer portfolio", () => {
   window.history.pushState({}, "", "/studio");
   render(<App />);
 
   expect(screen.getByRole("navigation", { name: "Studio" })).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /developer portfolio/i })).toHaveAttribute("href", "/");
+  const bar = screen.getByRole("navigation", { name: "Switch site" });
+  expect(bar.closest("header")).not.toBeNull();
+  expect(within(bar).getByText("Studio").closest("[aria-current]")).not.toBeNull();
+
+  fireEvent.click(within(bar).getByRole("link", { name: "Developer portfolio" }));
+  expect(window.location.pathname).toBe("/");
 });
 
 test("each platform links its public portals and opens its own case study", () => {

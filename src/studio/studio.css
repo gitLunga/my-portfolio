@@ -79,6 +79,69 @@
   border-bottom: 1px solid var(--st-line);
 }
 
+/* The switch between the two sites, on every studio page. */
+.st-switch-bar {
+  padding-block: 0.25rem;
+  background: var(--st-violet);
+}
+
+.st-switch {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  padding: 2px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.st-switch > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding-inline: 1.1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The pill is white in both themes, so these colours are fixed too. */
+.st-switch a {
+  color: #2b0f63;
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+
+.st-switch a:hover {
+  background: #ece5fb;
+  color: #2b0f63;
+}
+
+.st-switch a:focus-visible {
+  outline: 3px solid #2b0f63;
+  outline-offset: -3px;
+}
+
+.st-switch [aria-current] {
+  background: var(--st-orange);
+  color: var(--st-on-orange);
+}
+
+/* On phones the switch spans the width, two equal halves. */
+@media (max-width: 559px) {
+  .st-switch {
+    width: 100%;
+  }
+
+  .st-switch > * {
+    flex: 1 1 auto;
+    padding-inline: 0.75rem;
+  }
+}
+
 .st-header-row,
 .st-header-tools {
   display: flex;

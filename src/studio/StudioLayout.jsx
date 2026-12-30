@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Menu, X, MessageCircle, Phone, Mail } from "lucide-react";
+import { Menu, X, MessageCircle, Phone, Mail, CodeXml, Store } from "lucide-react";
 import ThemeToggle from "../components/ThemeToggle";
 import ErrorBoundary from "../components/ErrorBoundary";
 import { useMobileMenu } from "../components/MobileMenu";
@@ -26,6 +26,20 @@ export default function StudioLayout() {
       </a>
 
       <header className="st-header">
+        <div className="st-switch-bar">
+          <nav className="wrap" aria-label="Switch site">
+            <div className="st-switch">
+              <Link to="/">
+                <CodeXml size={18} aria-hidden="true" />
+                Developer portfolio
+              </Link>
+              <span aria-current="true">
+                <Store size={18} aria-hidden="true" />
+                Studio
+              </span>
+            </div>
+          </nav>
+        </div>
         <div className="wrap st-header-row">
           <Link to="/studio" className="st-logo">
             Lungas <span>Web Lab</span>
