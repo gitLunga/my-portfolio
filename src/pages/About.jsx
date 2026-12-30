@@ -5,6 +5,7 @@ import { PROFILE } from "../site/profile";
 import { EXPERIENCE, SKILLS, EDUCATION } from "../data/record";
 import Milestones from "../components/Milestones";
 import Contributions from "../components/Contributions";
+import GovTech from "../components/GovTech";
 
 export default function About() {
   return (
@@ -75,6 +76,8 @@ export default function About() {
         </div>
         <Contributions />
       </section>
+
+      <GovTech />
 
       <section className="wrap section split" aria-labelledby="achievements">
         <div>

@@ -30,7 +30,7 @@ export const MILESTONES = [
   { year: "2026", text: "Sole developer of the Osizweni Soccer Tournament website and match-day system", to: "/project/ost" },
   { year: "2026", text: "Started an Advanced Diploma in Computer Science, Tshwane University of Technology" },
   { year: "2025", text: "Won the MICT SETA National Skills Challenge Hackathon with Farmora" },
-  { year: "2025", text: "Presented at GovTech 2025, the SITA national conference in Durban" },
+  { year: "2025", text: "Pitched and exhibited Broadcastly at GovTech 2025, the SITA conference in Durban" },
   { year: "2025", text: "Coached student hackathon teams at TVH" },
   { year: "2024", text: "ICEP Helping Hand Award" },
   { year: "2024", text: "Completed a Diploma in Computer Science, Tshwane University of Technology" },

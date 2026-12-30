@@ -100,3 +100,15 @@ test("the home page introduces OST with its home page, not the knockout draw", (
   expect(screen.getByRole("link", { name: "Visit the OST website" })).toHaveAttribute("href", "https://ost-lws.netlify.app");
   expect(screen.queryByRole("img", { name: /knockout draw/i })).not.toBeInTheDocument();
 });
+
+test.each(["/", "/about"])("%s shows the GovTech exhibition with its photo and post", (path) => {
+  window.history.pushState({}, "", path);
+  render(<App />);
+
+  const section = screen.getByRole("region", { name: "GovTech 2025" });
+  expect(within(section).getByRole("img", { name: /exhibition stall/i })).toBeInTheDocument();
+  expect(within(section).getByText(/Broadcastly is/)).toBeInTheDocument();
+  expect(within(section).getByRole("link", { name: /my post about the day/i }).getAttribute("href")).toMatch(
+    /^https:\/\/www\.linkedin\.com\/posts\/.*govtech2025/
+  );
+});

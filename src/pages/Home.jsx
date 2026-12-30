@@ -6,6 +6,7 @@ import { PLATFORMS } from "../data/platforms";
 import { SYSTEMS, WEBSITES } from "../data/projects";
 import homeDesktop from "../Assets/ost/home-desktop.webp";
 import ExternalLink from "../components/ExternalLink";
+import GovTech from "../components/GovTech";
 import { BrowserFrame } from "../components/Frames";
 import Hero from "../components/Hero";
 import Milestones from "../components/Milestones";
@@ -100,6 +101,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <GovTech />
 
       <section className="wrap section split" aria-labelledby="record-heading">
         <div>
